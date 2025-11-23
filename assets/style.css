@@ -1,0 +1,152 @@
+/* Modernized UI Theme */
+:root{
+  --bg: #f6f8fb;
+  --card: #ffffff;
+  --muted: #64748b;
+  --text: #0f1724;
+  --primary: #2563eb; /* soft blue */
+  --primary-600: #1e40af;
+  --danger: #ef4444;
+  --success: #10b981;
+  --glass: rgba(15,23,36,0.04);
+  --shadow: 0 6px 18px rgba(18,24,39,0.06);
+}
+
+html,body{height:100%}
+body{
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: var(--bg);
+  color: var(--text);
+  padding:24px; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+}
+.container{max-width:1100px;margin:0 auto}
+
+/* Cards */
+.card{
+  background: var(--card);
+  padding:18px;
+  border-radius:12px;
+  box-shadow: var(--shadow);
+  margin-bottom:18px;
+  border: 1px solid rgba(15,23,36,0.04);
+}
+
+h1{margin:0 0 12px 0;font-size:22px}
+h2{margin:0 0 8px 0;font-size:16px}
+
+/* Dashboard layout */
+.dashboard{display:flex;gap:18px;align-items:flex-start}
+.column{flex:1}
+.column .card{margin-bottom:12px}
+
+/* responsive: stack columns on small screens */
+@media (max-width:800px){
+  .dashboard{flex-direction:column}
+}
+
+/* Inputs & Buttons */
+input, select, textarea{padding:10px 12px;margin:8px 0;display:block;width:100%;box-sizing:border-box;border-radius:10px;border:1px solid rgba(15,23,36,0.08);background:linear-gradient(180deg,#fff,#fbfdff);color:var(--text);outline:none}
+textarea{min-height:80px}
+input:focus, select:focus, textarea:focus{box-shadow:0 6px 20px rgba(37,99,235,0.08);border-color:var(--primary-600)}
+
+button{cursor:pointer;border:0;background:var(--primary);color:#fff;padding:8px 12px;border-radius:10px;box-shadow:0 4px 10px rgba(37,99,235,0.08);transition:all .12s ease}
+button:hover{transform:translateY(-1px)}
+button:active{transform:translateY(0)}
+button.small{padding:6px 10px;border-radius:8px;font-size:13px}
+button.danger{background:var(--danger);box-shadow:0 6px 18px rgba(239,68,68,0.08)}
+
+/* Messages */
+.message{padding:10px;border-radius:8px;margin-bottom:8px;font-size:14px}
+.message.info{background:#eef2ff;color:#1e293b}
+.message.success{background:#ecfdf5;border:1px solid #bbf7d0;color:#064e3b}
+.message.error{background:#fff1f2;border:1px solid #fbcaca;color:#7f1d1d}
+.inline-error{color:var(--danger);margin-top:6px}
+
+/* Modal */
+.modal-overlay{position:fixed;inset:0;background:rgba(2,6,23,0.45);display:flex;align-items:center;justify-content:center;z-index:9999}
+.modal{background:var(--card);padding:18px;border-radius:12px;min-width:320px;box-shadow:0 20px 50px rgba(2,6,23,0.35)}
+.modal-actions{text-align:right;margin-top:12px}
+.modal .small{margin-left:8px}
+
+/* Exam list */
+.exam-item{padding:12px;border-radius:10px;border:1px solid rgba(15,23,36,0.04);display:flex;flex-direction:column;gap:8px}
+.exam-header{display:flex;justify-content:space-between;align-items:center}
+.exam-actions button{margin-left:8px}
+
+/* Tree / structure editor */
+#structure-tree{display:block}
+.domain-node, .subdomain-node, .passage-node{border-radius:10px;padding:10px;margin:8px 0;background:linear-gradient(180deg, #fff, #fbfdff);border:1px solid rgba(15,23,36,0.04);box-shadow:0 6px 18px rgba(2,6,23,0.04)}
+.domain-node .node-header, .subdomain-node .node-header, .passage-node .node-header{display:flex;align-items:center;gap:10px}
+.node-header .toggle{background:transparent;border:1px solid rgba(2,6,23,0.06);width:36px;height:36px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;padding:0}
+.node-header .toggle::before{content:'▸';font-size:12px;transform:rotate(0);display:block}
+/* when node has class open, rotate caret */
+.domain-node.open .node-header .toggle::before, .subdomain-node.open .node-header .toggle::before, .passage-node.open .node-header .toggle::before{transform:rotate(90deg)}
+.node-body{margin-top:10px;padding-left:8px}
+.node-body.hidden{display:none}
+
+/* Inputs in nodes inline */
+.edit-domain-name, .edit-sub-name{border:none;background:transparent;font-weight:600;font-size:14px}
+.edit-domain-pct, .edit-sub-pct{width:80px;border:none;background:transparent}
+
+/* Questions */
+.q-item{display:flex;justify-content:space-between;align-items:center;padding:8px;border-radius:8px;background:var(--glass);margin-top:8px}
+.q-actions button{margin-left:8px}
+
+/* Passage content */
+.passage-content{padding:10px;border-radius:8px;background:#fbfbff;border:1px solid rgba(37,99,235,0.06);margin-top:8px}
+.passage-title{font-weight:700}
+.passage-node .passage-questions{margin-top:8px}
+
+/* MCQ option rows */
+.option-row{display:flex;gap:8px;align-items:center;padding:6px;border-radius:8px;background:linear-gradient(180deg,#ffffff,#fbfdff);border:1px solid rgba(2,6,23,0.04);margin-bottom:6px}
+.option-row .opt-correct{width:18px;height:18px}
+.option-row .opt-text{flex:1;padding:8px;border-radius:8px;border:1px solid rgba(15,23,36,0.06)}
+.option-row .remove-opt{background:var(--danger);padding:6px 8px;color:#fff;border-radius:8px}
+
+/* Subdomain visual grouping */
+.subdomain-node{
+  margin-left:18px;
+  background: linear-gradient(180deg,#fbfdff,#fff);
+  border: 1px solid rgba(15,23,36,0.03);
+  box-shadow: 0 4px 12px rgba(2,6,23,0.03);
+}
+.subdomain-node .node-header{padding:8px;border-radius:8px}
+
+/* Enhanced question card */
+.question-card{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  padding:12px;
+  border-radius:10px;
+  background:linear-gradient(180deg,#ffffff,#fcfeff);
+  border:1px solid rgba(2,6,23,0.04);
+  box-shadow:0 6px 18px rgba(2,6,23,0.04);
+}
+.question-main{display:flex;align-items:flex-start;gap:10px}
+.q-badge{font-size:12px;padding:6px 8px;border-radius:999px;background:#eef2ff;color:var(--primary-600);font-weight:600;border:1px solid rgba(37,99,235,0.06)}
+.q-type-text{background:#f0fdf4;color:var(--success);border-color:rgba(16,185,129,0.06)}
+.q-text{flex:1;font-size:14px;line-height:1.35}
+.q-actions{display:flex;gap:8px;align-self:center}
+.q-actions button{padding:6px 8px}
+
+/* MCQ options list under question */
+.q-options{margin-top:6px;padding:8px;border-radius:8px;background:linear-gradient(180deg,#fbfdff,#ffffff);border:1px solid rgba(37,99,235,0.04)}
+.q-options ul{list-style:disc;margin:0 0 0 18px;padding:0}
+.q-options li{padding:6px;border-radius:6px;margin-bottom:6px;background:transparent;display:flex;align-items:center;gap:8px}
+.q-options li.correct{background:linear-gradient(90deg,#ecfdf5,#ffffff);border:1px solid rgba(16,185,129,0.08)}
+.q-options .opt-check{width:18px;height:18px;display:inline-block;border-radius:4px;background:rgba(2,6,23,0.03);text-align:center;line-height:18px;font-size:12px}
+
+/* Slightly reduce visual density for nested questions */
+.subdomain-node .q-item, .domain-node .q-item{margin-left:8px}
+
+/* small helpers */
+.hidden{display:none}
+.small{display:inline-block}
+
+/* make forms and cards more compact on small screens */
+@media (max-width:480px){
+  .node-header{flex-wrap:wrap}
+  .node-header input{width:100%}
+  .option-row{flex-direction:column;align-items:stretch}
+}
